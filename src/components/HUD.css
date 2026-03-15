@@ -1,0 +1,217 @@
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* Classification bar */
+.classification-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 20px;
+  font-size: 11px;
+  color: #4a5568;
+  letter-spacing: 2px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(100, 140, 200, 0.1);
+}
+
+/* Top Left */
+.hud-top-left {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+}
+
+.hud-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: #4488ff;
+  text-shadow: 0 0 20px rgba(68, 136, 255, 0.5);
+}
+
+.logo-title {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'Rajdhani', sans-serif;
+  color: #e0e8f0;
+  letter-spacing: 3px;
+}
+
+.logo-subtitle {
+  font-size: 10px;
+  color: #5a6a8a;
+  letter-spacing: 3px;
+}
+
+.threat-display {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 68, 68, 0.2);
+  border-radius: 4px;
+}
+
+.threat-label {
+  font-size: 10px;
+  color: #5a6a8a;
+  letter-spacing: 2px;
+}
+
+.threat-value {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Top Center */
+.hud-top-center {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.hud-time {
+  font-size: 32px;
+  color: #c0d0e0;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(100, 160, 255, 0.3);
+}
+
+.hud-date {
+  font-size: 12px;
+  color: #5a6a8a;
+  letter-spacing: 2px;
+}
+
+/* Top Right */
+.hud-top-right {
+  position: absolute;
+  top: 30px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.active-count {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(255, 50, 50, 0.15);
+  border: 1px solid rgba(255, 50, 50, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Rajdhani', sans-serif;
+  color: #ff4444;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(68, 136, 255, 0.3);
+  border-radius: 4px;
+  font-size: 13px;
+  color: #4488ff;
+  letter-spacing: 2px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #44ff44;
+  box-shadow: 0 0 8px rgba(68, 255, 68, 0.6);
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Bottom left */
+.hud-bottom-left {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 11px;
+  color: #3a4a6a;
+  letter-spacing: 1px;
+}
+
+.coord-line {
+  margin-bottom: 2px;
+}
+
+/* Corner decorations */
+.corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  background: rgba(68, 136, 255, 0.3);
+}
+
+.corner-tl {
+  top: 24px;
+  left: 10px;
+}
+.corner-tl::before { width: 2px; height: 20px; top: 0; left: 0; }
+.corner-tl::after { width: 20px; height: 2px; top: 0; left: 0; }
+
+.corner-tr {
+  top: 24px;
+  right: 10px;
+}
+.corner-tr::before { width: 2px; height: 20px; top: 0; right: 0; }
+.corner-tr::after { width: 20px; height: 2px; top: 0; right: 0; }
+
+.corner-bl {
+  bottom: 10px;
+  left: 10px;
+}
+.corner-bl::before { width: 2px; height: 20px; bottom: 0; left: 0; }
+.corner-bl::after { width: 20px; height: 2px; bottom: 0; left: 0; }
+
+.corner-br {
+  bottom: 10px;
+  right: 10px;
+}
+.corner-br::before { width: 2px; height: 20px; bottom: 0; right: 0; }
+.corner-br::after { width: 20px; height: 2px; bottom: 0; right: 0; }
